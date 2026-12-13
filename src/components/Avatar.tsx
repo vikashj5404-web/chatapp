@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getInitials } from '../lib/chatUtils';
+import { getInitials, resolveAssetUrl } from '../lib/chatUtils';
 
 interface AvatarProps {
   name: string;
@@ -33,12 +33,13 @@ export function Avatar({
   showPresence = false,
 }: AvatarProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const resolvedUrl = resolveAssetUrl(avatarUrl);
 
   return (
     <div className="relative inline-flex shrink-0 select-none">
-      {avatarUrl && !imgFailed ? (
+      {resolvedUrl && !imgFailed ? (
         <img
-          src={avatarUrl}
+          src={resolvedUrl}
           alt={name}
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}

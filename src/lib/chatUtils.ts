@@ -1,22 +1,30 @@
 import React from 'react';
 import type { Channel, MessageAttachment, UserProfile } from '../types/chat';
 
+export function resolveAssetUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (url.startsWith('/src/assets/')) {
+    return `.${url}`;
+  }
+  return url;
+}
+
 export const STUDIO_AVATARS = [
   {
     label: 'Maya',
-    url: '/src/assets/images/avatar_studio_maya_1797170930661.jpg',
+    url: './src/assets/images/avatar_studio_maya_1797170930661.jpg',
   },
   {
     label: 'David',
-    url: '/src/assets/images/avatar_studio_david_1797170931974.jpg',
+    url: './src/assets/images/avatar_studio_david_1797170931974.jpg',
   },
   {
     label: 'Elena',
-    url: '/src/assets/images/avatar_studio_elena_1797170931892.jpg',
+    url: './src/assets/images/avatar_studio_elena_1797170931892.jpg',
   },
   {
     label: 'Arjun',
-    url: '/src/assets/images/avatar_studio_arjun_1797170935066.jpg',
+    url: './src/assets/images/avatar_studio_arjun_1797170935066.jpg',
   },
 ];
 

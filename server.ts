@@ -468,7 +468,9 @@ async function startServer() {
             : '#2563EB';
         const safeAvatarUrl =
           typeof incoming.avatarUrl === 'string' &&
-          (incoming.avatarUrl.startsWith('/src/assets/images/') || incoming.avatarUrl === '')
+          (incoming.avatarUrl.startsWith('/src/assets/images/') ||
+            incoming.avatarUrl.startsWith('./src/assets/images/') ||
+            incoming.avatarUrl === '')
             ? incoming.avatarUrl || undefined
             : undefined;
         const safeStatus =
@@ -518,7 +520,8 @@ async function startServer() {
           }
           if (
             typeof event.payload.avatarUrl === 'string' &&
-            event.payload.avatarUrl.startsWith('/src/assets/images/')
+            (event.payload.avatarUrl.startsWith('/src/assets/images/') ||
+              event.payload.avatarUrl.startsWith('./src/assets/images/'))
           ) {
             currentUser.avatarUrl = event.payload.avatarUrl;
           } else if (event.payload.avatarUrl === undefined || event.payload.avatarUrl === '') {
